@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <IncludeNutrientSdk Condition="'$(IncludeNutrientSdk)' == ''">true</IncludeNutrientSdk>
+    <IncludeMcp Condition="'$(IncludeMcp)' == ''">true</IncludeMcp>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

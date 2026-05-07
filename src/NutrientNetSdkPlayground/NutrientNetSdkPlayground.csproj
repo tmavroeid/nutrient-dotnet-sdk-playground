@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NutrientNetSdkPlayground</RootNamespace>
+    <AssemblyName>nutrient-net-sdk-play</AssemblyName>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>nutrient-net-sdk-play</ToolCommandName>
+    <PackageId>NutrientNetSdkPlayground</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Nutrient .NET SDK Playground Contributors</Authors>
+    <Description>A hands-on CLI for the Nutrient native .NET SDK — every feature behind a subcommand, with an MCP server for agents.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- CLI parsing -->
+    <PackageReference Include="System.CommandLine" Version="2.0.0-beta4.22272.1" />
+
+    <!-- Nutrient native .NET SDK (formerly GdPicture.NET). The API package
+         contains the runtime; the Resources package ships OCR language
+         dictionaries (eng, deu, fra, ita, spa, por, nld, ara, heb, vie). -->
+    <PackageReference Include="GdPicture.API" Version="*" />
+    <PackageReference Include="GdPicture.Resources" Version="*" />
+
+    <!-- MCP server for agent integration -->
+    <PackageReference Include="ModelContextProtocol" Version="*" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,108 @@
+# Nutrient .NET SDK Playground — .gitignore
+# Based on https://github.com/dotnet/core/blob/main/.gitignore, trimmed to what
+# this project actually produces. Update if you add Visual Studio (.vs/), VS Code
+# (.vscode/), or Rider (.idea/) — the latter three are already covered below.
+
+# ---------------------------------------------------------------------------
+# Build output
+# ---------------------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+publish/
+[Rr]eleases/
+
+# .NET single-file / publish output
+*.deps.json
+*.runtimeconfig*.json
+*.dll.config
+# (We *do* want to track project files, so don't ignore *.csproj / *.sln / props)
+
+# Build & restore caches
+project.lock.json
+project.fragment.lock.json
+
+# ---------------------------------------------------------------------------
+# Test results / coverage
+# ---------------------------------------------------------------------------
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+coverage*.json
+coverage*.xml
+coverage*.info
+*.trx
+*.coverage
+*.coveragexml
+
+# ---------------------------------------------------------------------------
+# IDE / editor
+# ---------------------------------------------------------------------------
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.lock.cache.user
+.builds
+*.svclog
+*.scc
+
+# Rider / ReSharper
+.idea/
+*.DotSettings.user
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# VS Code
+.vscode/
+
+# Xamarin / Mac
+*.binlog
+*.userprefs
+
+# ---------------------------------------------------------------------------
+# OS junk
+# ---------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ---------------------------------------------------------------------------
+# Secrets / local configuration
+# ---------------------------------------------------------------------------
+# Never commit a real .env — it likely holds NUTRIENT_LICENSE_KEY.
+# Keep .env.example tracked as the template.
+.env
+.env.local
+*.pfx
+*.snk
+
+# ---------------------------------------------------------------------------
+# NuGet
+# ---------------------------------------------------------------------------
+# We don't commit packages/ — restore pulls them. Don't ignore the lockfile.
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+
+# ---------------------------------------------------------------------------
+# Project-specific scratch
+# ---------------------------------------------------------------------------
+# The smoke tests write to /tmp, so nothing to ignore here, but leave a hook
+# for a contributor's local fixtures folder.
+fixtures/
+samples/_local/
