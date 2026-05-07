@@ -2,15 +2,13 @@
 
 A hands-on **CLI** for learning the [Nutrient native .NET SDK](https://www.nutrient.io/) — every feature behind a focused subcommand, plus an **MCP server** for agents.
 
-This is the .NET twin of [`nutrient-python-sdk-playground`](../nutrient-python-sdk-playground/) — same architecture, same operation names, same JSON envelope, same exit codes. If you've used one, you know the other.
-
-> **Heads up.** The Nutrient native .NET SDK is a license-gated NuGet package; the exact assembly + type names below (`Nutrient.Sdk`, `Document.Open`, `PdfExporter`, `PdfEditor`, `Vision`, ...) are the most plausible mirror of the Python SDK API and are likely correct, but **need a one-pass verification against the official .NET docs** once you have the SDK installed. Where the names disagree, the fix is a single edit in `src/NutrientNetSdkPlayground/Operations/*.cs` — every method already prints the equivalent `Nutrient.Sdk` snippet via `--show-code`, so you can compare the playground's invocation against your IDE's IntelliSense.
+> **Heads up.** The Nutrient native .NET SDK ships as the `GdPicture.API` NuGet package (the SDK was formerly known as GdPicture.NET; the runtime namespace is still `GdPicture14`). The OCR language packs come from a separate `GdPicture.Resources` NuGet package, automatically pulled in by this project. Both are license-gated; without a license key the SDK runs in trial mode (watermarked output, 1-hour process limit).
 
 ## Why this exists
 
-1. Run `nutrient-net-sdk-play <feature>` and see the output on disk — same UX as the Python playground.
-2. Pass `--show-code` and the CLI prints the **exact `Nutrient.Sdk` C# snippet** that produced it. Copy it into your own code.
-3. Hand the MCP server to an agent — the tool surface mirrors the Python project so prompts transfer.
+1. Run `nutrient-net-sdk-play <feature>` and see the output on disk — every Nutrient .NET feature is one subcommand away.
+2. Pass `--show-code` and the CLI prints the **exact `GdPicture14` C# snippet** that produced it. Copy it into your own code.
+3. Hand the MCP server to an agent — every operation is exposed as an MCP tool with a JSON schema generated from the C# signature.
 
 ## Install
 
@@ -491,4 +489,5 @@ nutrient-net-sdk-playground/
 
 - [Nutrient .NET](https://www.nutrient.io/) — product page
 - [Get a license](https://www.nutrient.io/contact-sales/?=sdk)
-- Python twin: [`../nutrient-python-sdk-playground/`](../nutrient-python-sdk-playground/)
+- [Nutrient .NET docs](https://www.nutrient.io/guides/dotnet/) — official guides
+- [API reference](https://www.nutrient.io/api/gdpicture)
